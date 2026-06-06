@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>OAuth2 Client Demo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 720px; margin: 3rem auto; line-height: 1.5; }
+        code, pre { background: #f4f4f4; padding: .15rem .35rem; border-radius: 4px; }
+        pre { padding: 1rem; overflow-x: auto; }
+        .pill { display:inline-block; background:#e6f4ea; color:#137333; padding:.1rem .5rem; border-radius:999px; font-size:.85rem;}
+    </style>
+</head>
+<body>
+    <h1>OAuth2 Client</h1>
+
+    <p><span class="pill">Logged in</span> as <strong th:text="${username}">user</strong>.</p>
+
+    <p>
+        You reached this page only after completing the OAuth2 Authorization Code flow:
+        you were redirected to the authorization server, logged in, consented to the
+        requested scopes, and were redirected back here with tokens.
+    </p>
+
+    <h2>Try the protected API</h2>
+    <p>
+        Click below to have this client call the <em>resource server</em>
+        (<code>http://localhost:8090/api/messages</code>) using your access token:
+    </p>
+    <p><a href="/messages">GET /messages →</a></p>
+
+    <h2>Your ID token claims</h2>
+    <p>These came from the authorization server in the OIDC ID token:</p>
+    <pre th:text="${claims}">{ ... }</pre>
+
+    <p><a href="/logout">Log out</a></p>
+</body>
+</html>

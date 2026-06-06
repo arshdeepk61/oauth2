@@ -1,0 +1,34 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        # Unique session cookie name (see the note in the auth server's application.yml)
+        # so the client's session does not clash with the auth server's on localhost.
+        name: CLIENT-SESSION
+
+spring:
+  security:
+    oauth2:
+      client:
+        # ----- WHO WE ARE as a client (credentials + what we ask for) -----
+        registration:
+          demo-client:                 # this id is the "registrationId" used in URLs
+            provider: spring-auth-server
+            client-id: demo-client
+            client-secret: secret
+            authorization-grant-type: authorization_code
+            # {baseUrl} -> http://localhost:8080, {registrationId} -> demo-client
+            # so this resolves to http://localhost:8080/login/oauth2/code/demo-client,
+            # which MUST match the redirect URI registered on the auth server.
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - read
+        # ----- WHERE the authorization server lives -----
+        provider:
+          spring-auth-server:
+            # Spring auto-discovers the authorize/token/jwks/userinfo URLs from
+            # <issuer-uri>/.well-known/openid-configuration.
+            issuer-uri: http://localhost:9000

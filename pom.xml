@@ -4,14 +4,43 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!--
+      ============================================================================
+      PARENT POM (packaging = pom)
+      ============================================================================
+      This is an aggregator/parent module. It does NOT contain code itself; it ties
+      together the three Spring Boot applications that make up the OAuth2 demo and
+      gives them a shared Spring Boot version + Java version.
+
+      We inherit from spring-boot-starter-parent so that every child module gets
+      Spring Boot's curated "dependency management" (consistent, tested versions of
+      Spring Security, the Authorization Server, Jackson, etc.) without us having to
+      pin versions by hand.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.0</version>
+        <relativePath/> <!-- look the parent up from the Maven repository, not a local path -->
+    </parent>
+
     <groupId>org.example</groupId>
     <artifactId>oauth2</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>oauth2-demo (parent)</name>
+    <description>Self-contained OAuth2 / Spring Security demo: authorization server + resource server + client</description>
 
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <!-- The three apps. Maven will build all of them with a single `mvn install`. -->
+    <modules>
+        <module>authorization-server</module>
+        <module>resource-server</module>
+        <module>client</module>
+    </modules>
 
 </project>

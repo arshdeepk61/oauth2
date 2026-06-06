@@ -1,0 +1,17 @@
+server:
+  port: 9000
+  servlet:
+    session:
+      cookie:
+        # IMPORTANT learning gotcha: browser cookies are scoped by HOST, not by PORT.
+        # All three apps run on "localhost", so if they all used the default cookie
+        # name (JSESSIONID) they would overwrite each other's session and login would
+        # silently break. We give each app a UNIQUE session-cookie name to keep their
+        # sessions independent.
+        name: AUTH-SERVER-SESSION
+
+logging:
+  level:
+    # Uncomment to watch the OAuth2 machinery in detail:
+    # org.springframework.security: TRACE
+    org.springframework.security.oauth2: INFO

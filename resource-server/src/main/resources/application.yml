@@ -1,0 +1,17 @@
+server:
+  port: 8090
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # The single most important line for a resource server.
+          # On startup Spring calls <issuer-uri>/.well-known/openid-configuration to
+          # discover the JWKS URL, then downloads the public keys. Every incoming JWT
+          # is then validated against:
+          #   - signature (using those public keys)
+          #   - the "iss" (issuer) claim == this issuer-uri
+          #   - expiry ("exp") and not-before ("nbf")
+          # NOTE: the authorization server must be running before this app starts.
+          issuer-uri: http://localhost:9000

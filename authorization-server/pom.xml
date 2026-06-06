@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Inherit Spring Boot version, Java version and dependency management from the parent. -->
+    <parent>
+        <groupId>org.example</groupId>
+        <artifactId>oauth2</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>authorization-server</artifactId>
+    <name>authorization-server</name>
+    <description>OAuth2 / OIDC Authorization Server (issues tokens, hosts login + consent)</description>
+
+    <dependencies>
+        <!--
+          This single starter is the whole point of this module. It brings in:
+            - spring-security-oauth2-authorization-server (the OAuth2/OIDC endpoints)
+            - spring-boot-starter-security (form login, user management)
+            - spring-boot-starter-web (to expose the HTTP endpoints)
+          The /oauth2/authorize, /oauth2/token, /oauth2/jwks and
+          /.well-known/openid-configuration endpoints are auto-configured.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-oauth2-authorization-server</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Makes this module runnable with `mvn spring-boot:run` and as an executable jar. -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
